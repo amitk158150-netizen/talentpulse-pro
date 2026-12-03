@@ -1,0 +1,6 @@
+streamlit
+google-genai
+razorpay
+fpdf
+python-dotenv
+pypdf
