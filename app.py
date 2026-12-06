@@ -50,7 +50,7 @@ def make_pdf(title, content):
 
 
 def ask_ai(prompt):
-  models = ["gemini-3.8-flash","gemini-3.5-flash-lite","gemini-2.5-pro", "gemini-3.5-flash"]
+  models = ["gemini-3.8-flash","gemini-3.5-flash-lite","gemini-3.1-flash-lite","gemini-3.5-flash","gemini-3-flash-preview","gemini-2.5-pro"]
   last_err = None
   for m in models:
     try:
@@ -188,21 +188,21 @@ Give clean Markdown with ONLY these 3 sections:
 
     if not st.session_state.get("unlocked"):
       st.markdown(
-          '<div class="pay"><h3 style="color:#fff; margin:0;">🔒 Unlock'
-          " Resume Fix Action Plan + 20 Resume-Based Interview Q&A PDF</h3><h2"
-          ' style="color:#34d399;">₹99 Only (UPI / GPay / PhonePe /'
+          '<div class="pay"><h2 style="color:#fff; margin:0;">🔒 Unlock'
+          " Resume Fix Action Plan + 20 Resume-Based Interview Q&A PDF</h2><h2"
+          ' style="color:#34d399;">₹49 Only (UPI / GPay / Paytm / PhonePe /'
           " Cards)</h2></div>",
           unsafe_allow_html=True,
       )
       if st.button(
-          "💳 Pay ₹99 & Unlock Full PDF Guide",
+          "💳 Pay ₹49 & Unlock Full PDF Guide",
           type="primary",
           use_container_width=True,
       ):
         if rzp_client:
           try:
             pay = rzp_client.payment_link.create({
-                "amount": 9900,
+                "amount": 4900,
                 "currency": "INR",
                 "description": "TalentPulse AI Pro Report",
             })
@@ -215,11 +215,11 @@ Give clean Markdown with ONLY these 3 sections:
 
       if st.session_state.get("pay_url"):
         st.markdown(
-            "### 👉 [Click Here to Pay ₹99"
+            "### 👉 [Click Here to Pay ₹49"
             f" Now]({st.session_state['pay_url']})"
         )
         if st.button(
-            "✅ Maine ₹99 Payment Kar Di Hai (Verify & Unlock)",
+            "✅ Maine ₹49 Payment Kar Di Hai (Verify & Unlock)",
             use_container_width=True,
         ):
           if (
